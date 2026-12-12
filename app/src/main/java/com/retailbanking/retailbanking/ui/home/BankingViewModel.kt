@@ -24,6 +24,7 @@ data class BankingUiState(
     val dataState: CustomerDataState = CustomerDataState.Loading,
     val isRefreshing: Boolean = false,
     val sessionUsername: String = "",
+    val frozenCardIds: Set<String> = emptySet(),
 )
 
 class BankingViewModel(
@@ -68,6 +69,17 @@ class BankingViewModel(
     fun getAccountById(accountId: String): BankAccount? {
         val successState = _uiState.value.dataState as? CustomerDataState.Success ?: return null
         return successState.summary.accounts.firstOrNull { it.id == accountId }
+    }
+
+    fun toggleCardFreeze(cardId: String) {
+        _uiState.update { state ->
+            val updated = if (cardId in state.frozenCardIds) {
+                state.frozenCardIds - cardId
+            } else {
+                state.frozenCardIds + cardId
+            }
+            state.copy(frozenCardIds = updated)
+        }
     }
 
     fun logout(onComplete: () -> Unit) {

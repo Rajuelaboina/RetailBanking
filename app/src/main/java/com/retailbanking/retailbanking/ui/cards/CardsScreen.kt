@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Contactless
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -47,6 +48,7 @@ import com.retailbanking.retailbanking.ui.theme.MonoAccountNumberStyle
 
 data class BankCardUiModel(
     val id: String,
+    val linkedAccountId: String,
     val title: String,
     val tierLabel: String,
     val maskedNumber: String,
@@ -61,6 +63,7 @@ data class BankCardUiModel(
 val mockBankCards: List<BankCardUiModel> = listOf(
     BankCardUiModel(
         id = "card_debit_1234",
+        linkedAccountId = "acc_current_1234",
         title = "Retail Debit Card",
         tierLabel = "RETAIL DEBIT",
         maskedNumber = "••••  ••••  ••••  1234",
@@ -73,6 +76,7 @@ val mockBankCards: List<BankCardUiModel> = listOf(
     ),
     BankCardUiModel(
         id = "card_credit_9012",
+        linkedAccountId = "acc_credit_9012",
         title = "Platinum Credit Card",
         tierLabel = "PLATINUM CREDIT",
         maskedNumber = "••••  ••••  ••••  9012",
@@ -139,6 +143,7 @@ fun CardsScreen(
                     listOf(sterlingColors.heroStart, sterlingColors.heroEnd)
                 }
                 val openDetailsCd = stringResource(R.string.card_open_details_cd, card.title)
+                val isFrozen = card.id in uiState.frozenCardIds
 
                 BankCardArtwork(
                     tierLabel = card.tierLabel,
@@ -148,15 +153,13 @@ fun CardsScreen(
                     gradientColors = gradientColors,
                     accentColor = sterlingColors.goldAccent,
                     textColor = sterlingColors.onHero,
+                    isFrozen = isFrozen,
+                    onClickLabel = openDetailsCd,
+                    onClick = { onCardClick(card.id) },
                     modifier = Modifier
-                        .clip(RoundedCornerShape(22.dp))
-                        .clickable(
-                            role = Role.Button,
-                            onClickLabel = openDetailsCd,
-                            onClick = { onCardClick(card.id) },
-                        )
                         .semantics {
-                            contentDescription = "${card.title}, ending ${card.maskedNumber.takeLast(4)}, expires ${card.expiry}. $openDetailsCd"
+                            contentDescription =
+                                "${card.title}, ending ${card.maskedNumber.takeLast(4)}, expires ${card.expiry}. $openDetailsCd"
                         }
                         .testTag("card_item_${card.id}"),
                 )
@@ -176,14 +179,28 @@ internal fun BankCardArtwork(
     gradientColors: List<Color>,
     accentColor: Color,
     textColor: Color,
+    isFrozen: Boolean = false,
+    onClickLabel: String? = null,
+    onClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
+    val clickableModifier = if (onClick != null) {
+        Modifier.clickable(
+            role = Role.Button,
+            onClickLabel = onClickLabel,
+            onClick = onClick,
+        )
+    } else {
+        Modifier
+    }
+
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(206.dp)
             .clip(RoundedCornerShape(22.dp))
-            .background(Brush.linearGradient(gradientColors)),
+            .background(Brush.linearGradient(gradientColors))
+            .then(clickableModifier),
     ) {
         Image(
             painter = painterResource(id = R.drawable.bg_card_pattern),
@@ -191,7 +208,7 @@ internal fun BankCardArtwork(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .matchParentSize()
-                .alpha(0.24f),
+                .alpha(if (isFrozen) 0.12f else 0.24f),
         )
 
         Column(
@@ -205,15 +222,33 @@ internal fun BankCardArtwork(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = tierLabel,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = accentColor,
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = tierLabel,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = accentColor,
+                    )
+                    if (isFrozen) {
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = MaterialTheme.colorScheme.errorContainer,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.card_status_frozen).uppercase(),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onErrorContainer,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                            )
+                        }
+                    }
+                }
                 Icon(
                     imageVector = Icons.Filled.Contactless,
                     contentDescription = "Contactless enabled",
-                    tint = textColor.copy(alpha = 0.85f),
+                    tint = textColor.copy(alpha = if (isFrozen) 0.4f else 0.85f),
                     modifier = Modifier.size(22.dp),
                 )
             }

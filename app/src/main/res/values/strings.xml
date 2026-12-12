@@ -67,6 +67,7 @@
     <string name="card_status_frozen">Frozen</string>
     <string name="card_freeze_title">Freeze Card</string>
     <string name="card_freeze_subtitle">Temporarily pause new card purchases and contactless payments.</string>
+    <string name="card_recent_activity">Recent Card Transactions</string>
 
     <!-- Profile -->
     <string name="profile_title">Customer Profile</string>

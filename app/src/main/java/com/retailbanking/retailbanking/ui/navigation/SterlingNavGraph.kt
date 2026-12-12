@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
@@ -48,6 +49,7 @@ import com.retailbanking.retailbanking.R
 import com.retailbanking.retailbanking.di.AppContainer
 import com.retailbanking.retailbanking.ui.cards.CardDetailsScreen
 import com.retailbanking.retailbanking.ui.cards.CardsScreen
+import com.retailbanking.retailbanking.ui.cards.mockBankCards
 import com.retailbanking.retailbanking.ui.home.AccountDetailsScreen
 import com.retailbanking.retailbanking.ui.home.BankingUiState
 import com.retailbanking.retailbanking.ui.home.BankingViewModel
@@ -246,7 +248,9 @@ private fun AuthenticatedMainShell(
                         bankingViewModel = bankingViewModel,
                         bankingUiState = bankingUiState,
                         onLoggedOut = onLoggedOut,
-                        modifier = Modifier.padding(innerPadding),
+                        modifier = Modifier
+                            .padding(innerPadding)
+                            .consumeWindowInsets(innerPadding),
                     )
                 }
             }
@@ -290,7 +294,9 @@ private fun AuthenticatedMainShell(
                     bankingViewModel = bankingViewModel,
                     bankingUiState = bankingUiState,
                     onLoggedOut = onLoggedOut,
-                    modifier = Modifier.padding(innerPadding),
+                    modifier = Modifier
+                        .padding(innerPadding)
+                        .consumeWindowInsets(innerPadding),
                 )
             }
         }
@@ -364,9 +370,13 @@ private fun AuthenticatedTabNavHost(
             ),
         ) { backStackEntry ->
             val cardId = backStackEntry.arguments?.getString(SterlingRoutes.ARG_CARD_ID).orEmpty()
+            val linkedAccountId = mockBankCards.firstOrNull { it.id == cardId }?.linkedAccountId
             CardDetailsScreen(
                 cardId = cardId,
                 uiState = bankingUiState,
+                linkedAccount = linkedAccountId?.let { bankingViewModel.getAccountById(it) },
+                isFrozen = cardId in bankingUiState.frozenCardIds,
+                onToggleFreeze = { bankingViewModel.toggleCardFreeze(cardId) },
                 onNavigateBack = { tabNavController.popBackStack() },
             )
         }
