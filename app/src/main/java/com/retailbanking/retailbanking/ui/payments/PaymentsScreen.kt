@@ -19,7 +19,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -45,8 +44,10 @@ private data class ScheduledPaymentPreview(
 
 private val mockScheduledPayments = listOf(
     ScheduledPaymentPreview("sp_1", "Monthly Savings Standing Order", "1st of every month • To **** 5678", "£500.00"),
-    ScheduledPaymentPreview("sp_2", "Thames Water Direct Debit", "25th of every month • From **** 1234", "£42.50"),
-    ScheduledPaymentPreview("sp_3", "Credit Card Auto Repayment", "20th of every month • To **** 9012", "£300.00"),
+    ScheduledPaymentPreview("sp_2", "Home Mortgage Direct Debit", "5th of every month • From **** 1234", "£1,150.00"),
+    ScheduledPaymentPreview("sp_3", "Broadband & Mobile Bill", "14th of every month • From **** 1234", "£58.00"),
+    ScheduledPaymentPreview("sp_4", "Credit Card Auto Repayment", "20th of every month • To **** 9012", "£300.00"),
+    ScheduledPaymentPreview("sp_5", "Thames Water Direct Debit", "25th of every month • From **** 1234", "£42.50"),
 )
 
 @Composable
@@ -80,51 +81,6 @@ fun PaymentsScreen(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                }
-            }
-
-            item(key = "payments_placeholder_banner") {
-                Surface(
-                    shape = MaterialTheme.shapes.large,
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(20.dp),
-                        horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(48.dp)
-                                .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.primary),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.SwapHoriz,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onPrimary,
-                                modifier = Modifier.size(24.dp),
-                            )
-                        }
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            Text(
-                                text = stringResource(R.string.payments_placeholder_title),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            )
-                            Text(
-                                text = stringResource(R.string.payments_placeholder_body),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
                 }
             }
 
