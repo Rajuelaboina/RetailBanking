@@ -1,0 +1,84 @@
+<resources>
+    <string name="app_name">retailbanking</string>
+    <string name="app_tagline">Private &amp; Retail Banking</string>
+
+    <!-- Splash -->
+    <string name="cd_brand_logo">Sterling Bank emblem</string>
+    <string name="splash_security_caption">Protected by 256-bit encryption • Demo Mode</string>
+
+    <!-- Login -->
+    <string name="login_title">Sign in to retailbanking</string>
+    <string name="login_subtitle">Manage your accounts, balances, and cards in one place.</string>
+    <string name="login_username_label">Username</string>
+    <string name="login_username_placeholder">Enter username</string>
+    <string name="login_password_label">Password</string>
+    <string name="login_password_placeholder">Enter password</string>
+    <string name="login_button">Sign In</string>
+    <string name="login_signing_in">Verifying credentials…</string>
+    <string name="login_demo_hint_title">Demo Credentials</string>
+    <string name="login_demo_hint_body">Username: testuser  •  Password: Password123</string>
+    <string name="login_fill_demo">Use Demo</string>
+    <string name="login_security_notice">Mock authentication only. Do not enter real banking credentials.</string>
+    <string name="cd_show_password">Show password</string>
+    <string name="cd_hide_password">Hide password</string>
+
+    <!-- Validation & Auth Errors -->
+    <string name="error_username_required">Please enter your username.</string>
+    <string name="error_password_required">Please enter your password.</string>
+    <string name="error_password_too_short">Password must be at least 6 characters.</string>
+    <string name="error_invalid_credentials">Invalid username or password. Please check your credentials and try again.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_payments">Payments</string>
+    <string name="nav_cards">Cards</string>
+    <string name="nav_profile">Profile</string>
+    <string name="cd_back">Navigate back</string>
+
+    <!-- Home / Account Summary -->
+    <string name="home_welcome_prefix">Welcome back,</string>
+    <string name="home_total_balance_label">Total Available Balance</string>
+    <string name="home_accounts_section">Your Accounts</string>
+    <string name="home_accounts_count_format">%1$d Active Accounts</string>
+    <string name="home_loading_customer">Loading your customer profile…</string>
+    <string name="home_error_title">Unable to load customer profile</string>
+    <string name="home_retry_button">Retry</string>
+    <string name="home_refresh_cd">Refresh customer details</string>
+    <string name="home_mock_data_badge">Locally mocked balances</string>
+    <string name="account_available_balance">Available balance</string>
+    <string name="account_open_details_cd">Open details for %1$s</string>
+
+    <!-- Account Details -->
+    <string name="account_details_title">Account Details</string>
+    <string name="account_sort_code_label">Sort Code</string>
+    <string name="account_number_label">Account Number</string>
+    <string name="account_rate_or_limit_label">Account Terms</string>
+    <string name="account_recent_activity">Recent Activity (Mock)</string>
+
+    <!-- Payments -->
+    <string name="payments_title">Payments &amp; Transfers</string>
+    <string name="payments_subtitle">Move money securely between accounts or pay contacts.</string>
+    <string name="payments_placeholder_title">Payments Preview</string>
+    <string name="payments_placeholder_body">Outbound Faster Payments and standing orders are disabled in this simplified banking demo.</string>
+    <string name="payments_scheduled_title">Upcoming Scheduled Payments (Mock)</string>
+
+    <!-- Cards -->
+    <string name="cards_title">Your Cards</string>
+    <string name="cards_subtitle">View your linked debit and credit cards.</string>
+    <string name="cards_placeholder_title">Card Controls Preview</string>
+    <string name="cards_placeholder_body">Interactive card freezing, PIN reveal, and contactless limits are placeholders in this demo.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Customer Profile</string>
+    <string name="profile_subtitle">Retrieved live from JSONPlaceholder Users API</string>
+    <string name="profile_contact_section">Contact Details</string>
+    <string name="profile_address_section">Registered Address</string>
+    <string name="profile_company_section">Employment</string>
+    <string name="profile_session_section">Session</string>
+    <string name="profile_signed_in_as">Signed in session</string>
+    <string name="profile_logout_button">Log Out</string>
+    <string name="profile_logout_confirm_title">Log out of retailbanking?</string>
+    <string name="profile_logout_confirm_body">This will clear your local mock session and return you to the Sign In screen.</string>
+    <string name="profile_logout_confirm">Log Out</string>
+    <string name="profile_logout_cancel">Cancel</string>
+</resources>

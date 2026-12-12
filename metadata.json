@@ -1,0 +1,6 @@
+{
+  "name": "retailbanking",
+  "description": "Simplified Retail Banking Android app with Splash Screen, Mock Login, JSONPlaceholder Customer API integration, Account Summary, Bottom Navigation, and unit/UI tests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
