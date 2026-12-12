@@ -36,6 +36,7 @@ class AppContainer(context: Context) {
         BankingRepositoryImpl(
             api = api,
             mockAccountsDataSource = mockAccountsDataSource,
+            sessionRepository = sessionRepository,
         )
     }
 

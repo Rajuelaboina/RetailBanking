@@ -34,19 +34,19 @@ class ValidateAndLoginUseCaseTest {
             password = MockAuthRepository.DEMO_PASSWORD,
         )
 
-        assertEquals(AuthResult.Success("testuser"), result)
+        assertEquals(AuthResult.Success("Rajuelaboina"), result)
         assertTrue(sessionRepository.currentSession.isLoggedIn)
-        assertEquals("testuser", sessionRepository.currentSession.loginUsername)
+        assertEquals("Rajuelaboina", sessionRepository.currentSession.loginUsername)
     }
 
     @Test
     fun `valid credentials with surrounding whitespace in username succeed`() = runTest {
         val result = useCase(
-            username = "  testuser  ",
+            username = "  Rajuelaboina  ",
             password = "Password123",
         )
 
-        assertEquals(AuthResult.Success("testuser"), result)
+        assertEquals(AuthResult.Success("Rajuelaboina"), result)
         assertTrue(sessionRepository.currentSession.isLoggedIn)
     }
 

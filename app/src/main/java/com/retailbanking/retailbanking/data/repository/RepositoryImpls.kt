@@ -6,8 +6,10 @@ import com.retailbanking.retailbanking.data.remote.UserMapper
 import com.retailbanking.retailbanking.domain.model.AccountSummary
 import com.retailbanking.retailbanking.domain.repository.AuthRepository
 import com.retailbanking.retailbanking.domain.repository.BankingRepository
+import com.retailbanking.retailbanking.domain.repository.SessionRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import retrofit2.HttpException
 import java.io.IOException
 
@@ -19,11 +21,14 @@ class MockAuthRepository(
         if (simulatedDelayMs > 0L) {
             delay(simulatedDelayMs)
         }
-        return username.trim() == DEMO_USERNAME && password == DEMO_PASSWORD
+        val trimmed = username.trim()
+        return (trimmed == DEMO_USERNAME || trimmed == LEGACY_DEMO_USERNAME) &&
+            password == DEMO_PASSWORD
     }
 
     companion object {
-        const val DEMO_USERNAME = "testuser"
+        const val DEMO_USERNAME = "Rajuelaboina"
+        const val LEGACY_DEMO_USERNAME = "testuser"
         const val DEMO_PASSWORD = "Password123"
     }
 }
@@ -31,6 +36,7 @@ class MockAuthRepository(
 class BankingRepositoryImpl(
     private val api: JsonPlaceholderApi,
     private val mockAccountsDataSource: MockAccountsDataSource,
+    private val sessionRepository: SessionRepository,
 ) : BankingRepository {
 
     override suspend fun getAccountSummary(): Result<AccountSummary> {
@@ -40,7 +46,18 @@ class BankingRepositoryImpl(
                 ?: return Result.failure(
                     IllegalStateException("No customer records were returned by the server."),
                 )
-            val customer = UserMapper.toDomain(primaryUser)
+            val activeLoginUsername = sessionRepository.sessionFlow
+                .first()
+                .loginUsername
+                .ifBlank { MockAuthRepository.DEMO_USERNAME }
+
+            val customer = UserMapper.toDomain(primaryUser).copy(
+                name = CUSTOMER_NAME,
+                username = activeLoginUsername,
+                email = CUSTOMER_EMAIL,
+                phone = CUSTOMER_PHONE,
+                addressSummary = CUSTOMER_ADDRESS,
+            )
             val accounts = mockAccountsDataSource.getMockAccounts()
             val totalBalance = accounts.sumOf { it.balanceGbp }
 
@@ -67,5 +84,12 @@ class BankingRepositoryImpl(
                 IllegalStateException(e.message ?: "Unable to load your customer profile.", e),
             )
         }
+    }
+
+    companion object {
+        const val CUSTOMER_NAME = "Raju Elaboina"
+        const val CUSTOMER_EMAIL = "raju.elaboina@gmail.com"
+        const val CUSTOMER_PHONE = "9959279591"
+        const val CUSTOMER_ADDRESS = "8-2-3-228/1280/160, Jawaharnagar, Yousufguda, Hyderabad 500045"
     }
 }

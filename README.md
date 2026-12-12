@@ -69,7 +69,7 @@ app/src/main/java/com/retailbanking/retailbanking/
 
 ## Demo Credentials
 
-- **Username:** `testuser`
+- **Username:** `Rajuelaboina`
 - **Password:** `Password123`
 
 ---

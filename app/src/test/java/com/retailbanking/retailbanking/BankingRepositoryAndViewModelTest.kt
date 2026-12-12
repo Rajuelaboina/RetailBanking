@@ -25,20 +25,29 @@ class BankingRepositoryAndViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     @Test
-    fun `getAccountSummary returns first API customer and three mocked GBP accounts`() = runTest {
+    fun `getAccountSummary returns logged-in customer profile and three mocked GBP accounts`() = runTest {
         val fakeApi = FakeJsonPlaceholderApi()
+        val sessionRepo = FakeSessionRepository(
+            UserSession(isLoggedIn = true, loginUsername = "Rajuelaboina"),
+        )
         val repository = BankingRepositoryImpl(
             api = fakeApi,
             mockAccountsDataSource = MockAccountsDataSource(),
+            sessionRepository = sessionRepo,
         )
 
         val result = repository.getAccountSummary()
 
         assertTrue(result.isSuccess)
         val summary = result.getOrThrow()
-        assertEquals("Leanne Graham", summary.customer.name)
-        assertEquals("Bret", summary.customer.username)
-        assertEquals("Sincere@april.biz", summary.customer.email)
+        assertEquals("Raju Elaboina", summary.customer.name)
+        assertEquals("Rajuelaboina", summary.customer.username)
+        assertEquals("raju.elaboina@gmail.com", summary.customer.email)
+        assertEquals("9959279591", summary.customer.phone)
+        assertEquals(
+            "8-2-3-228/1280/160, Jawaharnagar, Yousufguda, Hyderabad 500045",
+            summary.customer.addressSummary,
+        )
         assertEquals(3, summary.accounts.size)
         assertEquals("Current Account", summary.accounts[0].title)
         assertEquals("**** 1234", summary.accounts[0].maskedNumber)
@@ -57,8 +66,8 @@ class BankingRepositoryAndViewModelTest {
         val fakeApi = FakeJsonPlaceholderApi(
             exceptionToThrow = IOException("No internet"),
         )
-        val sessionRepo = FakeSessionRepository(UserSession(isLoggedIn = true, loginUsername = "testuser"))
-        val repository = BankingRepositoryImpl(fakeApi, MockAccountsDataSource())
+        val sessionRepo = FakeSessionRepository(UserSession(isLoggedIn = true, loginUsername = "Rajuelaboina"))
+        val repository = BankingRepositoryImpl(fakeApi, MockAccountsDataSource(), sessionRepo)
         val viewModel = BankingViewModel(
             getAccountSummaryUseCase = GetAccountSummaryUseCase(repository),
             logoutUseCase = LogoutUseCase(sessionRepo),
@@ -75,14 +84,16 @@ class BankingRepositoryAndViewModelTest {
 
         val recovered = viewModel.uiState.value.dataState
         assertTrue(recovered is CustomerDataState.Success)
-        assertEquals("Leanne Graham", (recovered as CustomerDataState.Success).summary.customer.name)
+        assertEquals("Raju Elaboina", (recovered as CustomerDataState.Success).summary.customer.name)
+        assertEquals("Rajuelaboina", recovered.summary.customer.username)
         assertEquals(2, fakeApi.callCount)
     }
 
     @Test
     fun `empty user list from API produces failure result`() = runTest {
         val fakeApi = FakeJsonPlaceholderApi(usersToReturn = emptyList())
-        val repository = BankingRepositoryImpl(fakeApi, MockAccountsDataSource())
+        val sessionRepo = FakeSessionRepository(UserSession(isLoggedIn = true, loginUsername = "Rajuelaboina"))
+        val repository = BankingRepositoryImpl(fakeApi, MockAccountsDataSource(), sessionRepo)
 
         val result = repository.getAccountSummary()
 
@@ -93,8 +104,8 @@ class BankingRepositoryAndViewModelTest {
     @Test
     fun `loadAccountSummaryIfNeeded avoids duplicate API calls while refresh forces reload`() = runTest {
         val fakeApi = FakeJsonPlaceholderApi()
-        val sessionRepo = FakeSessionRepository(UserSession(isLoggedIn = true, loginUsername = "testuser"))
-        val repository = BankingRepositoryImpl(fakeApi, MockAccountsDataSource())
+        val sessionRepo = FakeSessionRepository(UserSession(isLoggedIn = true, loginUsername = "Rajuelaboina"))
+        val repository = BankingRepositoryImpl(fakeApi, MockAccountsDataSource(), sessionRepo)
         val viewModel = BankingViewModel(
             getAccountSummaryUseCase = GetAccountSummaryUseCase(repository),
             logoutUseCase = LogoutUseCase(sessionRepo),
@@ -115,8 +126,8 @@ class BankingRepositoryAndViewModelTest {
     @Test
     fun `logout clears mock session and resets viewModel state`() = runTest {
         val fakeApi = FakeJsonPlaceholderApi()
-        val sessionRepo = FakeSessionRepository(UserSession(isLoggedIn = true, loginUsername = "testuser"))
-        val repository = BankingRepositoryImpl(fakeApi, MockAccountsDataSource())
+        val sessionRepo = FakeSessionRepository(UserSession(isLoggedIn = true, loginUsername = "Rajuelaboina"))
+        val repository = BankingRepositoryImpl(fakeApi, MockAccountsDataSource(), sessionRepo)
         val viewModel = BankingViewModel(
             getAccountSummaryUseCase = GetAccountSummaryUseCase(repository),
             logoutUseCase = LogoutUseCase(sessionRepo),

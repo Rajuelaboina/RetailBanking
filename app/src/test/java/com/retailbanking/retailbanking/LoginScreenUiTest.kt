@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.retailbanking.retailbanking.data.repository.MockAuthRepository
 import com.retailbanking.retailbanking.domain.usecase.ValidateAndLoginUseCase
@@ -46,7 +47,6 @@ class LoginScreenUiTest {
                     onUsernameChange = viewModel::onUsernameChange,
                     onPasswordChange = viewModel::onPasswordChange,
                     onTogglePasswordVisibility = viewModel::onTogglePasswordVisibility,
-                    onFillDemoCredentials = viewModel::onFillDemoCredentials,
                     onLoginClick = viewModel::onLoginClick,
                     onLoginSuccess = {
                         loginSucceeded = true
@@ -67,7 +67,10 @@ class LoginScreenUiTest {
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithTag("login_error_banner").assertIsDisplayed()
 
-        composeTestRule.onNodeWithTag("login_fill_demo_button").performClick()
+        composeTestRule.onNodeWithTag("login_username_input")
+            .performTextReplacement(MockAuthRepository.DEMO_USERNAME)
+        composeTestRule.onNodeWithTag("login_password_input")
+            .performTextReplacement(MockAuthRepository.DEMO_PASSWORD)
         composeTestRule.onNodeWithTag("login_submit_button").performClick()
         composeTestRule.waitForIdle()
 

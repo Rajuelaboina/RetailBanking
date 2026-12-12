@@ -15,9 +15,6 @@
     <string name="login_password_placeholder">Enter password</string>
     <string name="login_button">Sign In</string>
     <string name="login_signing_in">Verifying credentials…</string>
-    <string name="login_demo_hint_title">Demo Credentials</string>
-    <string name="login_demo_hint_body">Username: testuser  •  Password: Password123</string>
-    <string name="login_fill_demo">Use Demo</string>
     <string name="login_security_notice">Mock authentication only. Do not enter real banking credentials.</string>
     <string name="cd_show_password">Show password</string>
     <string name="cd_hide_password">Hide password</string>
@@ -65,12 +62,9 @@
     <!-- Cards -->
     <string name="cards_title">Your Cards</string>
     <string name="cards_subtitle">View your linked debit and credit cards.</string>
-    <string name="cards_placeholder_title">Card Controls Preview</string>
-    <string name="cards_placeholder_body">Interactive card freezing, PIN reveal, and contactless limits are placeholders in this demo.</string>
 
     <!-- Profile -->
     <string name="profile_title">Customer Profile</string>
-    <string name="profile_subtitle">Retrieved live from JSONPlaceholder Users API</string>
     <string name="profile_contact_section">Contact Details</string>
     <string name="profile_address_section">Registered Address</string>
     <string name="profile_company_section">Employment</string>
@@ -78,7 +72,6 @@
     <string name="profile_signed_in_as">Signed in session</string>
     <string name="profile_logout_button">Log Out</string>
     <string name="profile_logout_confirm_title">Log out of retailbanking?</string>
-    <string name="profile_logout_confirm_body">This will clear your local mock session and return you to the Sign In screen.</string>
     <string name="profile_logout_confirm">Log Out</string>
     <string name="profile_logout_cancel">Cancel</string>
 </resources>

@@ -160,7 +160,6 @@ fun SterlingAppNavHost(
                 onUsernameChange = loginViewModel::onUsernameChange,
                 onPasswordChange = loginViewModel::onPasswordChange,
                 onTogglePasswordVisibility = loginViewModel::onTogglePasswordVisibility,
-                onFillDemoCredentials = loginViewModel::onFillDemoCredentials,
                 onLoginClick = loginViewModel::onLoginClick,
                 onLoginSuccess = {
                     loginViewModel.onLoginSuccessConsumed()
