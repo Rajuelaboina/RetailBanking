@@ -81,6 +81,15 @@ app/src/main/java/com/retailbanking/retailbanking/
 - JDK 11+
 - Android SDK 36 (minimum supported API 24)
 
+### Local Setup (`debug.keystore`)
+Because `debug.keystore` is excluded from Git (`.gitignore`), generate it once in the project root before building locally in Android Studio:
+
+```bash
+keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+```
+
+Alternatively, copy Android Studio's existing default debug keystore (`%USERPROFILE%\.android\debug.keystore` on Windows or `~/.android/debug.keystore` on macOS/Linux) into the project root directory.
+
 ### Commands
 ```bash
 # Assemble debug APK
