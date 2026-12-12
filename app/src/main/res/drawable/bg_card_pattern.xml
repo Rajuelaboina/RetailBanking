@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="200dp"
+    android:viewportWidth="360"
+    android:viewportHeight="200">
+
+    <!-- Subtle emerald depth rings -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M-40,160 C60,80 150,210 260,115 C315,68 355,90 400,50"
+        android:strokeWidth="1.5"
+        android:strokeAlpha="0.55"
+        android:strokeColor="#D4AF6A" />
+
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M-30,180 C75,100 165,225 275,130 C330,84 365,105 405,68"
+        android:strokeWidth="1.2"
+        android:strokeAlpha="0.38"
+        android:strokeColor="#D4AF6A" />
+
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M-20,65 C85,15 170,120 270,40 C320,0 355,25 395,-5"
+        android:strokeWidth="1.2"
+        android:strokeAlpha="0.32"
+        android:strokeColor="#F7F4EC" />
+
+    <!-- Soft luminous geometric accents -->
+    <path
+        android:fillAlpha="0.14"
+        android:fillColor="#6AD9AE"
+        android:pathData="M310,-30 m-95,0 a95,95 0 1,0 190,0 a95,95 0 1,0 -190,0" />
+
+    <path
+        android:fillAlpha="0.10"
+        android:fillColor="#D4AF6A"
+        android:pathData="M30,210 m-80,0 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0" />
+</vector>

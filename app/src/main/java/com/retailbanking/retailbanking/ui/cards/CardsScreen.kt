@@ -179,7 +179,7 @@ private fun BankCardArtwork(
             .background(Brush.linearGradient(gradientColors)),
     ) {
         Image(
-            painter = painterResource(id = R.drawable.img_card_pattern_1797053122747),
+            painter = painterResource(id = R.drawable.bg_card_pattern),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
