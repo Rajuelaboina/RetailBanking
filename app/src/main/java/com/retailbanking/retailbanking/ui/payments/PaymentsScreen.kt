@@ -85,14 +85,14 @@ fun PaymentsScreen(
             }
 
             item(key = "scheduled_header") {
-                Text(
+               /* Text(
                     text = stringResource(R.string.payments_scheduled_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier
                         .padding(top = 4.dp)
                         .semantics { heading() },
-                )
+                )*/
             }
 
             items(
