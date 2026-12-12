@@ -5,7 +5,7 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,8 +20,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,12 +33,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -101,15 +102,23 @@ fun SplashScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.ic_sterling_logo_fg_1797053119638),
-                contentDescription = stringResource(R.string.cd_brand_logo),
-                contentScale = ContentScale.Crop,
+            Surface(
+                shape = RoundedCornerShape(28.dp),
+                color = sterlingColors.onHero.copy(alpha = 0.12f),
+                border = BorderStroke(1.5.dp, sterlingColors.goldAccent.copy(alpha = 0.7f)),
                 modifier = Modifier
-                    .size(116.dp)
-                    .scale(logoScale.value)
-                    .clip(RoundedCornerShape(28.dp)),
-            )
+                    .size(104.dp)
+                    .scale(logoScale.value),
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = Icons.Filled.AccountBalance,
+                        contentDescription = stringResource(R.string.cd_brand_logo),
+                        tint = sterlingColors.onHero,
+                        modifier = Modifier.size(52.dp),
+                    )
+                }
+            }
 
             Spacer(modifier = Modifier.height(24.dp))
 
