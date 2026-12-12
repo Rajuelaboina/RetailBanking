@@ -28,7 +28,7 @@ val JetBrainsMonoFontFamily = FontFamily(
     Font(R.font.jetbrains_mono, FontWeight.SemiBold),
 )
 
-val SterlingTypography = Typography(
+val RetailBankTypography = Typography(
     displaySmall = TextStyle(
         fontFamily = FrauncesFontFamily,
         fontWeight = FontWeight.SemiBold,

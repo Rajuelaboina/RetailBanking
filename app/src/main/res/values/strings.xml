@@ -3,7 +3,7 @@
     <string name="app_tagline">Private &amp; Retail Banking</string>
 
     <!-- Splash -->
-    <string name="cd_brand_logo">Sterling Bank emblem</string>
+    <string name="cd_brand_logo">Retail Bank emblem</string>
     <string name="splash_security_caption">Protected by 256-bit encryption • Demo Mode</string>
 
     <!-- Login -->

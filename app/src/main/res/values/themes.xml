@@ -2,7 +2,7 @@
 <resources>
     <style name="Theme.MyApplication" parent="android:Theme.Material.Light.NoActionBar" />
 
-    <style name="Theme.SterlingBank.Starting" parent="Theme.SplashScreen">
+    <style name="Theme.RetailBank.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">#084E36</item>
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_round</item>
         <item name="postSplashScreenTheme">@style/Theme.MyApplication</item>

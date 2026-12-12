@@ -13,7 +13,7 @@ import com.retailbanking.retailbanking.domain.usecase.ValidateAndLoginUseCase
 import com.retailbanking.retailbanking.fakes.FakeSessionRepository
 import com.retailbanking.retailbanking.ui.login.LoginScreen
 import com.retailbanking.retailbanking.ui.login.LoginViewModel
-import com.retailbanking.retailbanking.ui.theme.SterlingBankTheme
+import com.retailbanking.retailbanking.ui.theme.RetailBankTheme
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -41,7 +41,7 @@ class LoginScreenUiTest {
 
         composeTestRule.setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
-            SterlingBankTheme {
+            RetailBankTheme {
                 LoginScreen(
                     uiState = state,
                     onUsernameChange = viewModel::onUsernameChange,

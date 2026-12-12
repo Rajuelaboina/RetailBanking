@@ -41,7 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.retailbanking.retailbanking.R
-import com.retailbanking.retailbanking.ui.theme.LocalSterlingColors
+import com.retailbanking.retailbanking.ui.theme.LocalRetailBankColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -51,7 +51,7 @@ fun SplashScreen(
     onSplashFinished: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val sterlingColors = LocalSterlingColors.current
+    val retailBankColors = LocalRetailBankColors.current
     val logoScale = remember { Animatable(0.84f) }
     val contentAlpha = remember { Animatable(0f) }
 
@@ -86,8 +86,8 @@ fun SplashScreen(
             .background(
                 brush = Brush.verticalGradient(
                     colors = listOf(
-                        sterlingColors.heroStart,
-                        sterlingColors.heroEnd,
+                        retailBankColors.heroStart,
+                        retailBankColors.heroEnd,
                     ),
                 ),
             )
@@ -104,8 +104,8 @@ fun SplashScreen(
         ) {
             Surface(
                 shape = RoundedCornerShape(28.dp),
-                color = sterlingColors.onHero.copy(alpha = 0.12f),
-                border = BorderStroke(1.5.dp, sterlingColors.goldAccent.copy(alpha = 0.7f)),
+                color = retailBankColors.onHero.copy(alpha = 0.12f),
+                border = BorderStroke(1.5.dp, retailBankColors.goldAccent.copy(alpha = 0.7f)),
                 modifier = Modifier
                     .size(104.dp)
                     .scale(logoScale.value),
@@ -114,7 +114,7 @@ fun SplashScreen(
                     Icon(
                         imageVector = Icons.Filled.AccountBalance,
                         contentDescription = stringResource(R.string.cd_brand_logo),
-                        tint = sterlingColors.onHero,
+                        tint = retailBankColors.onHero,
                         modifier = Modifier.size(52.dp),
                     )
                 }
@@ -125,7 +125,7 @@ fun SplashScreen(
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.displaySmall,
-                color = sterlingColors.onHero,
+                color = retailBankColors.onHero,
                 textAlign = TextAlign.Center,
             )
 
@@ -134,7 +134,7 @@ fun SplashScreen(
             HorizontalDivider(
                 modifier = Modifier.width(56.dp),
                 thickness = 1.5.dp,
-                color = sterlingColors.goldAccent.copy(alpha = 0.85f),
+                color = retailBankColors.goldAccent.copy(alpha = 0.85f),
             )
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -142,7 +142,7 @@ fun SplashScreen(
             Text(
                 text = stringResource(R.string.app_tagline).uppercase(),
                 style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 2.2.sp),
-                color = sterlingColors.goldAccent,
+                color = retailBankColors.goldAccent,
                 textAlign = TextAlign.Center,
             )
         }
@@ -150,7 +150,7 @@ fun SplashScreen(
         Text(
             text = stringResource(R.string.splash_security_caption),
             style = MaterialTheme.typography.bodySmall,
-            color = sterlingColors.onHero.copy(alpha = 0.65f),
+            color = retailBankColors.onHero.copy(alpha = 0.65f),
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .align(Alignment.BottomCenter)

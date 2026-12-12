@@ -46,7 +46,7 @@ import com.retailbanking.retailbanking.R
 import com.retailbanking.retailbanking.domain.model.AccountType
 import com.retailbanking.retailbanking.domain.model.BankAccount
 import com.retailbanking.retailbanking.domain.model.MockTransaction
-import com.retailbanking.retailbanking.ui.theme.LocalSterlingColors
+import com.retailbanking.retailbanking.ui.theme.LocalRetailBankColors
 import com.retailbanking.retailbanking.ui.theme.MonoAccountNumberStyle
 import com.retailbanking.retailbanking.ui.theme.MonoBalanceStyle
 
@@ -57,7 +57,7 @@ fun AccountDetailsScreen(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val sterlingColors = LocalSterlingColors.current
+    val retailBankColors = LocalRetailBankColors.current
 
     Scaffold(
         modifier = modifier.testTag("account_details_screen"),
@@ -106,9 +106,9 @@ fun AccountDetailsScreen(
         }
 
         val cardGradient = if (account.type == AccountType.CREDIT_CARD) {
-            listOf(sterlingColors.creditCardStart, sterlingColors.creditCardEnd)
+            listOf(retailBankColors.creditCardStart, retailBankColors.creditCardEnd)
         } else {
-            listOf(sterlingColors.heroStart, sterlingColors.heroEnd)
+            listOf(retailBankColors.heroStart, retailBankColors.heroEnd)
         }
 
         Box(
@@ -149,25 +149,25 @@ fun AccountDetailsScreen(
                             Text(
                                 text = account.title,
                                 style = MaterialTheme.typography.titleMedium,
-                                color = sterlingColors.goldAccent,
+                                color = retailBankColors.goldAccent,
                             )
 
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(
                                     text = stringResource(R.string.account_available_balance),
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = sterlingColors.onHero.copy(alpha = 0.78f),
+                                    color = retailBankColors.onHero.copy(alpha = 0.78f),
                                 )
                                 Text(
                                     text = account.formattedBalance,
                                     style = MaterialTheme.typography.displaySmall,
-                                    color = sterlingColors.onHero,
+                                    color = retailBankColors.onHero,
                                     modifier = Modifier.testTag("account_details_balance"),
                                 )
                             }
 
                             HorizontalDivider(
-                                color = sterlingColors.goldAccent.copy(alpha = 0.25f),
+                                color = retailBankColors.goldAccent.copy(alpha = 0.25f),
                             )
 
                             Row(
@@ -178,12 +178,12 @@ fun AccountDetailsScreen(
                                     Text(
                                         text = stringResource(R.string.account_number_label),
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = sterlingColors.onHero.copy(alpha = 0.7f),
+                                        color = retailBankColors.onHero.copy(alpha = 0.7f),
                                     )
                                     Text(
                                         text = account.maskedNumber,
                                         style = MonoAccountNumberStyle,
-                                        color = sterlingColors.onHero,
+                                        color = retailBankColors.onHero,
                                     )
                                 }
 
@@ -194,12 +194,12 @@ fun AccountDetailsScreen(
                                     Text(
                                         text = stringResource(R.string.account_sort_code_label),
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = sterlingColors.onHero.copy(alpha = 0.7f),
+                                        color = retailBankColors.onHero.copy(alpha = 0.7f),
                                     )
                                     Text(
                                         text = account.sortCode,
                                         style = MonoAccountNumberStyle,
-                                        color = sterlingColors.onHero,
+                                        color = retailBankColors.onHero,
                                     )
                                 }
                             }
@@ -260,7 +260,7 @@ fun AccountDetailsScreen(
 
 @Composable
 private fun TransactionRow(transaction: MockTransaction) {
-    val sterlingColors = LocalSterlingColors.current
+    val retailBankColors = LocalRetailBankColors.current
 
     Surface(
         shape = MaterialTheme.shapes.medium,
@@ -295,7 +295,7 @@ private fun TransactionRow(transaction: MockTransaction) {
                 text = transaction.formattedAmount,
                 style = MonoBalanceStyle.copy(fontSize = MaterialTheme.typography.titleSmall.fontSize),
                 color = if (transaction.isCredit) {
-                    sterlingColors.positiveAmount
+                    retailBankColors.positiveAmount
                 } else {
                     MaterialTheme.colorScheme.onSurface
                 },

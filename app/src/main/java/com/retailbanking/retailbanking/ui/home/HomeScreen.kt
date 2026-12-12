@@ -61,7 +61,7 @@ import com.retailbanking.retailbanking.R
 import com.retailbanking.retailbanking.domain.model.AccountSummary
 import com.retailbanking.retailbanking.domain.model.AccountType
 import com.retailbanking.retailbanking.domain.model.BankAccount
-import com.retailbanking.retailbanking.ui.theme.LocalSterlingColors
+import com.retailbanking.retailbanking.ui.theme.LocalRetailBankColors
 import com.retailbanking.retailbanking.ui.theme.MonoAccountNumberStyle
 import com.retailbanking.retailbanking.ui.theme.MonoBalanceStyle
 
@@ -193,7 +193,7 @@ private fun CustomerHeroBanner(
     summary: AccountSummary,
     onRefreshClick: () -> Unit,
 ) {
-    val sterlingColors = LocalSterlingColors.current
+    val retailBankColors = LocalRetailBankColors.current
     val customer = summary.customer
 
     Box(
@@ -203,8 +203,8 @@ private fun CustomerHeroBanner(
             .background(
                 Brush.linearGradient(
                     colors = listOf(
-                        sterlingColors.heroStart,
-                        sterlingColors.heroEnd,
+                        retailBankColors.heroStart,
+                        retailBankColors.heroEnd,
                     ),
                 ),
             )
@@ -237,12 +237,12 @@ private fun CustomerHeroBanner(
                     Text(
                         text = stringResource(R.string.home_welcome_prefix),
                         style = MaterialTheme.typography.labelLarge,
-                        color = sterlingColors.goldAccent,
+                        color = retailBankColors.goldAccent,
                     )
                     Text(
                         text = customer.name,
                         style = MaterialTheme.typography.headlineMedium,
-                        color = sterlingColors.onHero,
+                        color = retailBankColors.onHero,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.testTag("home_customer_name"),
@@ -256,7 +256,7 @@ private fun CustomerHeroBanner(
                     Icon(
                         imageVector = Icons.Filled.Refresh,
                         contentDescription = stringResource(R.string.home_refresh_cd),
-                        tint = sterlingColors.onHero,
+                        tint = retailBankColors.onHero,
                     )
                 }
             }
@@ -267,13 +267,13 @@ private fun CustomerHeroBanner(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Surface(
-                        color = sterlingColors.onHero.copy(alpha = 0.14f),
+                        color = retailBankColors.onHero.copy(alpha = 0.14f),
                         shape = RoundedCornerShape(50),
                     ) {
                         Text(
                             text = "@${customer.username}",
                             style = MaterialTheme.typography.labelMedium,
-                            color = sterlingColors.onHero,
+                            color = retailBankColors.onHero,
                             modifier = Modifier
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
                                 .testTag("home_customer_username"),
@@ -288,13 +288,13 @@ private fun CustomerHeroBanner(
                     Icon(
                         imageVector = Icons.Filled.Email,
                         contentDescription = null,
-                        tint = sterlingColors.goldAccent,
+                        tint = retailBankColors.goldAccent,
                         modifier = Modifier.size(15.dp),
                     )
                     Text(
                         text = customer.email,
                         style = MaterialTheme.typography.bodySmall,
-                        color = sterlingColors.onHero.copy(alpha = 0.88f),
+                        color = retailBankColors.onHero.copy(alpha = 0.88f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.testTag("home_customer_email"),
@@ -304,19 +304,19 @@ private fun CustomerHeroBanner(
 
             HorizontalDivider(
                 thickness = 1.dp,
-                color = sterlingColors.goldAccent.copy(alpha = 0.28f),
+                color = retailBankColors.goldAccent.copy(alpha = 0.28f),
             )
 
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = stringResource(R.string.home_total_balance_label),
                     style = MaterialTheme.typography.labelMedium,
-                    color = sterlingColors.onHero.copy(alpha = 0.78f),
+                    color = retailBankColors.onHero.copy(alpha = 0.78f),
                 )
                 Text(
                     text = summary.formattedTotalBalance,
                     style = MaterialTheme.typography.displaySmall,
-                    color = sterlingColors.onHero,
+                    color = retailBankColors.onHero,
                     modifier = Modifier.testTag("home_total_balance"),
                 )
             }

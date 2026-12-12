@@ -9,7 +9,7 @@ A simplified Retail Banking Android application built with **Kotlin**, **Jetpack
 ## Features Implemented
 
 ### Core Requirements
-- **Splash Screen (Task 1):** Uses Android's official `androidx.core:core-splashscreen` launch theme seamlessly transitioning into a branded animated Sterling Bank splash screen before routing to Login (or directly to Home if an active mock session exists).
+- **Splash Screen (Task 1):** Uses Android's official `androidx.core:core-splashscreen` launch theme seamlessly transitioning into a branded animated RetailBank splash screen before routing to Login (or directly to Home if an active mock session exists).
 - **Login Screen (Task 2):** Username and password fields with password visibility toggle, required/length validation, inline field errors, invalid-credential error banner, and a convenience **Use Demo** helper (`testuser` / `Password123`). Passwords are never persisted.
 - **Home Screen – Account Summary (Task 3):**
   - Fetches live customer data from `GET https://jsonplaceholder.typicode.com/users` and displays the first returned user (`name`, `@username`, `email`).
@@ -25,7 +25,7 @@ A simplified Retail Banking Android application built with **Kotlin**, **Jetpack
 - **Account Details:** Tapping any account card opens a dedicated details view with masked number, sort code/limit, terms, and mock recent transactions.
 - **Error Recovery:** Clear error state with a Retry action when the network request fails.
 - **Session Management:** Persists only a non-sensitive `isLoggedIn` flag and `loginUsername` in Preferences DataStore (passwords are cleared immediately from UI state and never stored).
-- **Dark Mode & Adaptive Layout:** Full Material 3 Light/Dark system theme support (`SterlingBankTheme`), edge-to-edge insets, and automatic switching between `NavigationBar` (compact) and `NavigationRail` (expanded screens ≥ 600dp).
+- **Dark Mode & Adaptive Layout:** Full Material 3 Light/Dark system theme support (`RetailBankTheme`), edge-to-edge insets, and automatic switching between `NavigationBar` (compact) and `NavigationRail` (expanded screens ≥ 600dp).
 - **Accessibility:** Descriptive `contentDescription`s, semantic headings, ≥ 48dp touch targets, and `testTag` identifiers.
 - **Unit & Compose UI Tests:** JVM unit tests for login validation, API success/failure, caching, refresh, and logout, plus a Robolectric Compose UI test for the login journey.
 
@@ -46,7 +46,7 @@ app/src/main/java/com/retailbanking/retailbanking/
 │   ├── local/         # MockAccountsDataSource, DataStoreSessionRepository
 │   └── repository/    # MockAuthRepository, BankingRepositoryImpl
 ├── di/
-│   └── AppContainer.kt # Manual constructor-injection container owned by SterlingBankApplication
+│   └── AppContainer.kt # Manual constructor-injection container owned by RetailBankApplication
 └── ui/
     ├── theme/         # Material 3 Light/Dark ColorScheme, custom bundled Typography, Shapes
     ├── splash/        # SplashScreen
@@ -55,7 +55,7 @@ app/src/main/java/com/retailbanking/retailbanking/
     ├── payments/      # PaymentsScreen (placeholder)
     ├── cards/         # CardsScreen (placeholder)
     ├── profile/       # ProfileScreen (customer details + logout)
-    └── navigation/    # SterlingAppNavHost & adaptive BottomNavigation / NavigationRail shell
+    └── navigation/    # RetailBankAppNavHost & adaptive BottomNavigation / NavigationRail shell
 ```
 
 ### Technical Decisions

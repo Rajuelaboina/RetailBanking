@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @Immutable
-data class SterlingExtendedColors(
+data class RetailBankExtendedColors(
     val heroStart: Color,
     val heroEnd: Color,
     val goldAccent: Color,
@@ -24,8 +24,8 @@ data class SterlingExtendedColors(
     val positiveAmount: Color,
 )
 
-val LocalSterlingColors = staticCompositionLocalOf {
-    SterlingExtendedColors(
+val LocalRetailBankColors = staticCompositionLocalOf {
+    RetailBankExtendedColors(
         heroStart = BrandEmeraldDeep,
         heroEnd = BrandEmeraldMidnight,
         goldAccent = BrandGoldAccent,
@@ -36,7 +36,7 @@ val LocalSterlingColors = staticCompositionLocalOf {
     )
 }
 
-private val SterlingLightColorScheme = lightColorScheme(
+private val RetailBankLightColorScheme = lightColorScheme(
     primary = EmeraldPrimaryLight,
     onPrimary = OnEmeraldPrimaryLight,
     primaryContainer = EmeraldContainerLight,
@@ -63,7 +63,7 @@ private val SterlingLightColorScheme = lightColorScheme(
     onErrorContainer = OnErrorContainerLight,
 )
 
-private val SterlingDarkColorScheme = darkColorScheme(
+private val RetailBankDarkColorScheme = darkColorScheme(
     primary = EmeraldPrimaryDark,
     onPrimary = OnEmeraldPrimaryDark,
     primaryContainer = EmeraldContainerDark,
@@ -90,7 +90,7 @@ private val SterlingDarkColorScheme = darkColorScheme(
     onErrorContainer = OnErrorContainerDark,
 )
 
-private val SterlingShapes = Shapes(
+private val RetailBankShapes = Shapes(
     small = RoundedCornerShape(10.dp),
     medium = RoundedCornerShape(16.dp),
     large = RoundedCornerShape(22.dp),
@@ -98,12 +98,12 @@ private val SterlingShapes = Shapes(
 )
 
 @Composable
-fun SterlingBankTheme(
+fun RetailBankTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    val colorScheme = if (darkTheme) SterlingDarkColorScheme else SterlingLightColorScheme
-    val extendedColors = SterlingExtendedColors(
+    val colorScheme = if (darkTheme) RetailBankDarkColorScheme else RetailBankLightColorScheme
+    val extendedColors = RetailBankExtendedColors(
         heroStart = BrandEmeraldDeep,
         heroEnd = BrandEmeraldMidnight,
         goldAccent = BrandGoldAccent,
@@ -113,11 +113,11 @@ fun SterlingBankTheme(
         positiveAmount = if (darkTheme) CreditPositiveDark else CreditPositiveLight,
     )
 
-    CompositionLocalProvider(LocalSterlingColors provides extendedColors) {
+    CompositionLocalProvider(LocalRetailBankColors provides extendedColors) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = SterlingTypography,
-            shapes = SterlingShapes,
+            typography = RetailBankTypography,
+            shapes = RetailBankShapes,
             content = content,
         )
     }

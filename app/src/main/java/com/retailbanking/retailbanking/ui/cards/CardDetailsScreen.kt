@@ -51,7 +51,7 @@ import com.retailbanking.retailbanking.domain.model.BankAccount
 import com.retailbanking.retailbanking.domain.model.MockTransaction
 import com.retailbanking.retailbanking.ui.home.BankingUiState
 import com.retailbanking.retailbanking.ui.home.CustomerDataState
-import com.retailbanking.retailbanking.ui.theme.LocalSterlingColors
+import com.retailbanking.retailbanking.ui.theme.LocalRetailBankColors
 import com.retailbanking.retailbanking.ui.theme.MonoBalanceStyle
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -66,7 +66,7 @@ fun CardDetailsScreen(
     modifier: Modifier = Modifier,
 ) {
     val card = mockBankCards.firstOrNull { it.id == cardId }
-    val sterlingColors = LocalSterlingColors.current
+    val retailBankColors = LocalRetailBankColors.current
     val customerName = (uiState.dataState as? CustomerDataState.Success)
         ?.summary
         ?.customer
@@ -120,9 +120,9 @@ fun CardDetailsScreen(
         }
 
         val gradientColors = if (card.isCreditCard) {
-            listOf(sterlingColors.creditCardStart, sterlingColors.creditCardEnd)
+            listOf(retailBankColors.creditCardStart, retailBankColors.creditCardEnd)
         } else {
-            listOf(sterlingColors.heroStart, sterlingColors.heroEnd)
+            listOf(retailBankColors.heroStart, retailBankColors.heroEnd)
         }
 
         Box(
@@ -145,8 +145,8 @@ fun CardDetailsScreen(
                         cardHolder = customerName.uppercase(),
                         expiry = card.expiry,
                         gradientColors = gradientColors,
-                        accentColor = sterlingColors.goldAccent,
-                        textColor = sterlingColors.onHero,
+                        accentColor = retailBankColors.goldAccent,
+                        textColor = retailBankColors.onHero,
                         isFrozen = isFrozen,
                     )
                 }
@@ -364,7 +364,7 @@ private fun CardDetailRow(
 
 @Composable
 private fun CardTransactionRow(transaction: MockTransaction) {
-    val sterlingColors = LocalSterlingColors.current
+    val retailBankColors = LocalRetailBankColors.current
 
     Surface(
         shape = MaterialTheme.shapes.medium,
@@ -399,7 +399,7 @@ private fun CardTransactionRow(transaction: MockTransaction) {
                 text = transaction.formattedAmount,
                 style = MonoBalanceStyle.copy(fontSize = MaterialTheme.typography.titleSmall.fontSize),
                 color = if (transaction.isCredit) {
-                    sterlingColors.positiveAmount
+                    retailBankColors.positiveAmount
                 } else {
                     MaterialTheme.colorScheme.onSurface
                 },

@@ -8,8 +8,8 @@ import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.retailbanking.retailbanking.domain.model.UserSession
-import com.retailbanking.retailbanking.ui.navigation.SterlingAppNavHost
-import com.retailbanking.retailbanking.ui.theme.SterlingBankTheme
+import com.retailbanking.retailbanking.ui.navigation.RetailBankAppNavHost
+import com.retailbanking.retailbanking.ui.theme.RetailBankTheme
 import kotlinx.coroutines.flow.map
 
 class MainActivity : ComponentActivity() {
@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        val appContainer = (application as SterlingBankApplication).appContainer
+        val appContainer = (application as RetailBankApplication).appContainer
 
         setContent {
             val sessionState by appContainer.sessionRepository.sessionFlow
@@ -28,8 +28,8 @@ class MainActivity : ComponentActivity() {
             val isSessionReady = sessionState is SessionLoadState.Loaded
             val isLoggedIn = (sessionState as? SessionLoadState.Loaded)?.session?.isLoggedIn == true
 
-            SterlingBankTheme {
-                SterlingAppNavHost(
+            RetailBankTheme {
+                RetailBankAppNavHost(
                     appContainer = appContainer,
                     isSessionReady = isSessionReady,
                     isLoggedIn = isLoggedIn,

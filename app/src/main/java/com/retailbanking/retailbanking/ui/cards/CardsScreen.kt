@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.dp
 import com.retailbanking.retailbanking.R
 import com.retailbanking.retailbanking.ui.home.BankingUiState
 import com.retailbanking.retailbanking.ui.home.CustomerDataState
-import com.retailbanking.retailbanking.ui.theme.LocalSterlingColors
+import com.retailbanking.retailbanking.ui.theme.LocalRetailBankColors
 import com.retailbanking.retailbanking.ui.theme.MonoAccountNumberStyle
 
 data class BankCardUiModel(
@@ -95,7 +95,7 @@ fun CardsScreen(
     onCardClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val sterlingColors = LocalSterlingColors.current
+    val retailBankColors = LocalRetailBankColors.current
     val cardHolderName = (uiState.dataState as? CustomerDataState.Success)
         ?.summary
         ?.customer
@@ -138,9 +138,9 @@ fun CardsScreen(
                 key = { it.id },
             ) { card ->
                 val gradientColors = if (card.isCreditCard) {
-                    listOf(sterlingColors.creditCardStart, sterlingColors.creditCardEnd)
+                    listOf(retailBankColors.creditCardStart, retailBankColors.creditCardEnd)
                 } else {
-                    listOf(sterlingColors.heroStart, sterlingColors.heroEnd)
+                    listOf(retailBankColors.heroStart, retailBankColors.heroEnd)
                 }
                 val openDetailsCd = stringResource(R.string.card_open_details_cd, card.title)
                 val isFrozen = card.id in uiState.frozenCardIds
@@ -151,8 +151,8 @@ fun CardsScreen(
                     cardHolder = cardHolderName,
                     expiry = card.expiry,
                     gradientColors = gradientColors,
-                    accentColor = sterlingColors.goldAccent,
-                    textColor = sterlingColors.onHero,
+                    accentColor = retailBankColors.goldAccent,
+                    textColor = retailBankColors.onHero,
                     isFrozen = isFrozen,
                     onClickLabel = openDetailsCd,
                     onClick = { onCardClick(card.id) },

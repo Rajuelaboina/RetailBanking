@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 private val Context.sessionDataStore: DataStore<Preferences> by preferencesDataStore(
-    name = "sterling_mock_session",
+    name = "retailbank_mock_session",
 )
 
 class DataStoreSessionRepository(

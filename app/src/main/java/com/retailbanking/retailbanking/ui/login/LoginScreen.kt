@@ -63,7 +63,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.retailbanking.retailbanking.R
 import com.retailbanking.retailbanking.domain.model.AuthValidationError
-import com.retailbanking.retailbanking.ui.theme.LocalSterlingColors
+import com.retailbanking.retailbanking.ui.theme.LocalRetailBankColors
 
 @Composable
 fun LoginScreen(
@@ -76,7 +76,7 @@ fun LoginScreen(
     modifier: Modifier = Modifier,
 ) {
     val focusManager = LocalFocusManager.current
-    val sterlingColors = LocalSterlingColors.current
+    val retailBankColors = LocalRetailBankColors.current
 
     LaunchedEffect(uiState.isLoginSuccess) {
         if (uiState.isLoginSuccess) {
@@ -107,8 +107,8 @@ fun LoginScreen(
                     .background(
                         Brush.linearGradient(
                             colors = listOf(
-                                sterlingColors.heroStart,
-                                sterlingColors.heroEnd,
+                                retailBankColors.heroStart,
+                                retailBankColors.heroEnd,
                             ),
                         ),
                     )
@@ -120,15 +120,15 @@ fun LoginScreen(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(14.dp),
-                        color = sterlingColors.onHero.copy(alpha = 0.14f),
-                        border = BorderStroke(1.dp, sterlingColors.goldAccent.copy(alpha = 0.65f)),
+                        color = retailBankColors.onHero.copy(alpha = 0.14f),
+                        border = BorderStroke(1.dp, retailBankColors.goldAccent.copy(alpha = 0.65f)),
                         modifier = Modifier.size(54.dp),
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Filled.AccountBalance,
                                 contentDescription = stringResource(R.string.cd_brand_logo),
-                                tint = sterlingColors.onHero,
+                                tint = retailBankColors.onHero,
                                 modifier = Modifier.size(28.dp),
                             )
                         }
@@ -137,13 +137,13 @@ fun LoginScreen(
                         Text(
                             text = stringResource(R.string.app_name),
                             style = MaterialTheme.typography.headlineSmall,
-                            color = sterlingColors.onHero,
+                            color = retailBankColors.onHero,
                             modifier = Modifier.semantics { heading() },
                         )
                         Text(
                             text = stringResource(R.string.app_tagline),
                             style = MaterialTheme.typography.labelMedium,
-                            color = sterlingColors.goldAccent,
+                            color = retailBankColors.goldAccent,
                         )
                     }
                 }

@@ -60,7 +60,7 @@ import com.retailbanking.retailbanking.ui.payments.PaymentsScreen
 import com.retailbanking.retailbanking.ui.profile.ProfileScreen
 import com.retailbanking.retailbanking.ui.splash.SplashScreen
 
-object SterlingRoutes {
+object RetailBankRoutes {
     const val SPLASH = "splash"
     const val LOGIN = "login"
     const val MAIN = "main"
@@ -88,28 +88,28 @@ enum class BottomNavTab(
     val testTag: String,
 ) {
     HOME(
-        route = SterlingRoutes.TAB_HOME,
+        route = RetailBankRoutes.TAB_HOME,
         labelRes = R.string.nav_home,
         selectedIcon = Icons.Filled.AccountBalanceWallet,
         unselectedIcon = Icons.Outlined.AccountBalanceWallet,
         testTag = "nav_tab_home",
     ),
     PAYMENTS(
-        route = SterlingRoutes.TAB_PAYMENTS,
+        route = RetailBankRoutes.TAB_PAYMENTS,
         labelRes = R.string.nav_payments,
         selectedIcon = Icons.Filled.SwapHoriz,
         unselectedIcon = Icons.Outlined.SwapHoriz,
         testTag = "nav_tab_payments",
     ),
     CARDS(
-        route = SterlingRoutes.TAB_CARDS,
+        route = RetailBankRoutes.TAB_CARDS,
         labelRes = R.string.nav_cards,
         selectedIcon = Icons.Filled.CreditCard,
         unselectedIcon = Icons.Outlined.CreditCard,
         testTag = "nav_tab_cards",
     ),
     PROFILE(
-        route = SterlingRoutes.TAB_PROFILE,
+        route = RetailBankRoutes.TAB_PROFILE,
         labelRes = R.string.nav_profile,
         selectedIcon = Icons.Filled.Person,
         unselectedIcon = Icons.Outlined.Person,
@@ -118,7 +118,7 @@ enum class BottomNavTab(
 }
 
 @Composable
-fun SterlingAppNavHost(
+fun RetailBankAppNavHost(
     appContainer: AppContainer,
     isSessionReady: Boolean,
     isLoggedIn: Boolean,
@@ -136,27 +136,27 @@ fun SterlingAppNavHost(
 
     NavHost(
         navController = rootNavController,
-        startDestination = SterlingRoutes.SPLASH,
+        startDestination = RetailBankRoutes.SPLASH,
         modifier = modifier.fillMaxSize(),
     ) {
-        composable(SterlingRoutes.SPLASH) {
+        composable(RetailBankRoutes.SPLASH) {
             SplashScreen(
                 isSessionReady = isSessionReady,
                 onSplashFinished = {
                     val destination = if (isLoggedIn) {
-                        SterlingRoutes.MAIN
+                        RetailBankRoutes.MAIN
                     } else {
-                        SterlingRoutes.LOGIN
+                        RetailBankRoutes.LOGIN
                     }
                     rootNavController.navigate(destination) {
-                        popUpTo(SterlingRoutes.SPLASH) { inclusive = true }
+                        popUpTo(RetailBankRoutes.SPLASH) { inclusive = true }
                         launchSingleTop = true
                     }
                 },
             )
         }
 
-        composable(SterlingRoutes.LOGIN) {
+        composable(RetailBankRoutes.LOGIN) {
             val loginViewModel: LoginViewModel = viewModel(
                 factory = LoginViewModel.factory(appContainer.validateAndLoginUseCase),
             )
@@ -170,20 +170,20 @@ fun SterlingAppNavHost(
                 onLoginClick = loginViewModel::onLoginClick,
                 onLoginSuccess = {
                     loginViewModel.onLoginSuccessConsumed()
-                    rootNavController.navigate(SterlingRoutes.MAIN) {
-                        popUpTo(SterlingRoutes.LOGIN) { inclusive = true }
+                    rootNavController.navigate(RetailBankRoutes.MAIN) {
+                        popUpTo(RetailBankRoutes.LOGIN) { inclusive = true }
                         launchSingleTop = true
                     }
                 },
             )
         }
 
-        composable(SterlingRoutes.MAIN) {
+        composable(RetailBankRoutes.MAIN) {
             AuthenticatedMainShell(
                 bankingViewModel = bankingViewModel,
                 onLoggedOut = {
-                    rootNavController.navigate(SterlingRoutes.LOGIN) {
-                        popUpTo(SterlingRoutes.MAIN) { inclusive = true }
+                    rootNavController.navigate(RetailBankRoutes.LOGIN) {
+                        popUpTo(RetailBankRoutes.MAIN) { inclusive = true }
                         launchSingleTop = true
                     }
                 },
@@ -313,34 +313,34 @@ private fun AuthenticatedTabNavHost(
 ) {
     NavHost(
         navController = tabNavController,
-        startDestination = SterlingRoutes.TAB_HOME,
+        startDestination = RetailBankRoutes.TAB_HOME,
         modifier = modifier.fillMaxSize(),
     ) {
-        composable(SterlingRoutes.TAB_HOME) {
+        composable(RetailBankRoutes.TAB_HOME) {
             HomeScreen(
                 uiState = bankingUiState,
                 onRefresh = bankingViewModel::refreshAccountSummary,
                 onRetry = bankingViewModel::retryLoad,
                 onAccountClick = { account ->
-                    tabNavController.navigate(SterlingRoutes.accountDetailsRoute(account.id))
+                    tabNavController.navigate(RetailBankRoutes.accountDetailsRoute(account.id))
                 },
             )
         }
 
-        composable(SterlingRoutes.TAB_PAYMENTS) {
+        composable(RetailBankRoutes.TAB_PAYMENTS) {
             PaymentsScreen()
         }
 
-        composable(SterlingRoutes.TAB_CARDS) {
+        composable(RetailBankRoutes.TAB_CARDS) {
             CardsScreen(
                 uiState = bankingUiState,
                 onCardClick = { cardId ->
-                    tabNavController.navigate(SterlingRoutes.cardDetailsRoute(cardId))
+                    tabNavController.navigate(RetailBankRoutes.cardDetailsRoute(cardId))
                 },
             )
         }
 
-        composable(SterlingRoutes.TAB_PROFILE) {
+        composable(RetailBankRoutes.TAB_PROFILE) {
             ProfileScreen(
                 uiState = bankingUiState,
                 onRetry = bankingViewModel::retryLoad,
@@ -351,12 +351,12 @@ private fun AuthenticatedTabNavHost(
         }
 
         composable(
-            route = SterlingRoutes.ACCOUNT_DETAILS_PATTERN,
+            route = RetailBankRoutes.ACCOUNT_DETAILS_PATTERN,
             arguments = listOf(
-                navArgument(SterlingRoutes.ARG_ACCOUNT_ID) { type = NavType.StringType },
+                navArgument(RetailBankRoutes.ARG_ACCOUNT_ID) { type = NavType.StringType },
             ),
         ) { backStackEntry ->
-            val accountId = backStackEntry.arguments?.getString(SterlingRoutes.ARG_ACCOUNT_ID).orEmpty()
+            val accountId = backStackEntry.arguments?.getString(RetailBankRoutes.ARG_ACCOUNT_ID).orEmpty()
             AccountDetailsScreen(
                 account = bankingViewModel.getAccountById(accountId),
                 onNavigateBack = { tabNavController.popBackStack() },
@@ -364,12 +364,12 @@ private fun AuthenticatedTabNavHost(
         }
 
         composable(
-            route = SterlingRoutes.CARD_DETAILS_PATTERN,
+            route = RetailBankRoutes.CARD_DETAILS_PATTERN,
             arguments = listOf(
-                navArgument(SterlingRoutes.ARG_CARD_ID) { type = NavType.StringType },
+                navArgument(RetailBankRoutes.ARG_CARD_ID) { type = NavType.StringType },
             ),
         ) { backStackEntry ->
-            val cardId = backStackEntry.arguments?.getString(SterlingRoutes.ARG_CARD_ID).orEmpty()
+            val cardId = backStackEntry.arguments?.getString(RetailBankRoutes.ARG_CARD_ID).orEmpty()
             val linkedAccountId = mockBankCards.firstOrNull { it.id == cardId }?.linkedAccountId
             CardDetailsScreen(
                 cardId = cardId,
