@@ -46,6 +46,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.retailbanking.retailbanking.R
 import com.retailbanking.retailbanking.di.AppContainer
+import com.retailbanking.retailbanking.ui.cards.CardDetailsScreen
 import com.retailbanking.retailbanking.ui.cards.CardsScreen
 import com.retailbanking.retailbanking.ui.home.AccountDetailsScreen
 import com.retailbanking.retailbanking.ui.home.BankingUiState
@@ -70,7 +71,11 @@ object SterlingRoutes {
     const val ACCOUNT_DETAILS_PATTERN = "account_details/{accountId}"
     const val ARG_ACCOUNT_ID = "accountId"
 
+    const val CARD_DETAILS_PATTERN = "card_details/{cardId}"
+    const val ARG_CARD_ID = "cardId"
+
     fun accountDetailsRoute(accountId: String): String = "account_details/$accountId"
+    fun cardDetailsRoute(cardId: String): String = "card_details/$cardId"
 }
 
 enum class BottomNavTab(
@@ -321,7 +326,12 @@ private fun AuthenticatedTabNavHost(
         }
 
         composable(SterlingRoutes.TAB_CARDS) {
-            CardsScreen(uiState = bankingUiState)
+            CardsScreen(
+                uiState = bankingUiState,
+                onCardClick = { cardId ->
+                    tabNavController.navigate(SterlingRoutes.cardDetailsRoute(cardId))
+                },
+            )
         }
 
         composable(SterlingRoutes.TAB_PROFILE) {
@@ -343,6 +353,20 @@ private fun AuthenticatedTabNavHost(
             val accountId = backStackEntry.arguments?.getString(SterlingRoutes.ARG_ACCOUNT_ID).orEmpty()
             AccountDetailsScreen(
                 account = bankingViewModel.getAccountById(accountId),
+                onNavigateBack = { tabNavController.popBackStack() },
+            )
+        }
+
+        composable(
+            route = SterlingRoutes.CARD_DETAILS_PATTERN,
+            arguments = listOf(
+                navArgument(SterlingRoutes.ARG_CARD_ID) { type = NavType.StringType },
+            ),
+        ) { backStackEntry ->
+            val cardId = backStackEntry.arguments?.getString(SterlingRoutes.ARG_CARD_ID).orEmpty()
+            CardDetailsScreen(
+                cardId = cardId,
+                uiState = bankingUiState,
                 onNavigateBack = { tabNavController.popBackStack() },
             )
         }

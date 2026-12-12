@@ -2,6 +2,7 @@ package com.retailbanking.retailbanking.ui.cards
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Contactless
@@ -32,6 +34,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -41,9 +45,50 @@ import com.retailbanking.retailbanking.ui.home.CustomerDataState
 import com.retailbanking.retailbanking.ui.theme.LocalSterlingColors
 import com.retailbanking.retailbanking.ui.theme.MonoAccountNumberStyle
 
+data class BankCardUiModel(
+    val id: String,
+    val title: String,
+    val tierLabel: String,
+    val maskedNumber: String,
+    val expiry: String,
+    val network: String,
+    val linkedAccount: String,
+    val contactlessLimit: String,
+    val spendingLimit: String,
+    val isCreditCard: Boolean,
+)
+
+val mockBankCards: List<BankCardUiModel> = listOf(
+    BankCardUiModel(
+        id = "card_debit_1234",
+        title = "Retail Debit Card",
+        tierLabel = "RETAIL DEBIT",
+        maskedNumber = "••••  ••••  ••••  1234",
+        expiry = "08/29",
+        network = "Visa Debit",
+        linkedAccount = "Current Account (**** 1234)",
+        contactlessLimit = "£100.00 per tap",
+        spendingLimit = "£500.00 daily ATM limit",
+        isCreditCard = false,
+    ),
+    BankCardUiModel(
+        id = "card_credit_9012",
+        title = "Platinum Credit Card",
+        tierLabel = "PLATINUM CREDIT",
+        maskedNumber = "••••  ••••  ••••  9012",
+        expiry = "11/28",
+        network = "Mastercard Platinum",
+        linkedAccount = "Credit Card (**** 9012)",
+        contactlessLimit = "£100.00 per tap",
+        spendingLimit = "£5,000.00 credit limit",
+        isCreditCard = true,
+    ),
+)
+
 @Composable
 fun CardsScreen(
     uiState: BankingUiState,
+    onCardClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val sterlingColors = LocalSterlingColors.current
@@ -52,7 +97,7 @@ fun CardsScreen(
         ?.customer
         ?.name
         ?.uppercase()
-        ?: "RETAIL BANKING CUSTOMER"
+        ?: "RAJU ELABOINA"
 
     Box(
         modifier = modifier
@@ -84,27 +129,36 @@ fun CardsScreen(
                 }
             }
 
-            item(key = "debit_card_visual") {
-                BankCardArtwork(
-                    tierLabel = "RETAIL DEBIT",
-                    maskedNumber = "••••  ••••  ••••  1234",
-                    cardHolder = cardHolderName,
-                    expiry = "08/29",
-                    gradientColors = listOf(sterlingColors.heroStart, sterlingColors.heroEnd),
-                    accentColor = sterlingColors.goldAccent,
-                    textColor = sterlingColors.onHero,
-                )
-            }
+            items(
+                items = mockBankCards,
+                key = { it.id },
+            ) { card ->
+                val gradientColors = if (card.isCreditCard) {
+                    listOf(sterlingColors.creditCardStart, sterlingColors.creditCardEnd)
+                } else {
+                    listOf(sterlingColors.heroStart, sterlingColors.heroEnd)
+                }
+                val openDetailsCd = stringResource(R.string.card_open_details_cd, card.title)
 
-            item(key = "credit_card_visual") {
                 BankCardArtwork(
-                    tierLabel = "PLATINUM CREDIT",
-                    maskedNumber = "••••  ••••  ••••  9012",
+                    tierLabel = card.tierLabel,
+                    maskedNumber = card.maskedNumber,
                     cardHolder = cardHolderName,
-                    expiry = "11/28",
-                    gradientColors = listOf(sterlingColors.creditCardStart, sterlingColors.creditCardEnd),
+                    expiry = card.expiry,
+                    gradientColors = gradientColors,
                     accentColor = sterlingColors.goldAccent,
                     textColor = sterlingColors.onHero,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(22.dp))
+                        .clickable(
+                            role = Role.Button,
+                            onClickLabel = openDetailsCd,
+                            onClick = { onCardClick(card.id) },
+                        )
+                        .semantics {
+                            contentDescription = "${card.title}, ending ${card.maskedNumber.takeLast(4)}, expires ${card.expiry}. $openDetailsCd"
+                        }
+                        .testTag("card_item_${card.id}"),
                 )
             }
 
@@ -114,7 +168,7 @@ fun CardsScreen(
 }
 
 @Composable
-private fun BankCardArtwork(
+internal fun BankCardArtwork(
     tierLabel: String,
     maskedNumber: String,
     cardHolder: String,
@@ -122,9 +176,10 @@ private fun BankCardArtwork(
     gradientColors: List<Color>,
     accentColor: Color,
     textColor: Color,
+    modifier: Modifier = Modifier,
 ) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(206.dp)
             .clip(RoundedCornerShape(22.dp))

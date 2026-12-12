@@ -60,6 +60,13 @@
     <!-- Cards -->
     <string name="cards_title">Your Cards</string>
     <string name="cards_subtitle">View your linked debit and credit cards.</string>
+    <string name="card_details_title">Card Details</string>
+    <string name="card_open_details_cd">Open details for %1$s</string>
+    <string name="card_status_label">Card Status</string>
+    <string name="card_status_active">Active</string>
+    <string name="card_status_frozen">Frozen</string>
+    <string name="card_freeze_title">Freeze Card</string>
+    <string name="card_freeze_subtitle">Temporarily pause new card purchases and contactless payments.</string>
 
     <!-- Profile -->
     <string name="profile_title">Customer Profile</string>
